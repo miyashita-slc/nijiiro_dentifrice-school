@@ -1,0 +1,250 @@
+/* 診療案内（/medical/）と、その下層ページ（/medical/◯◯/）専用のスタイル。
+   header.php で、この2種類のページのときだけ読み込みます。
+   medp- で始まるクラスは下層ページの本文用、medical-more は下層ページへのリンクボタン用です。 */
+
+/* 本文 */
+.medp-page section { margin-bottom: 70px; }
+.medp-page .content_inner > p.txt { margin: 0 0 1.4em; line-height: 2; }
+.medp-page .content_inner > h3.copy {
+  margin: 2.2em 0 .9em;
+  padding: 0 0 .4em;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.6;
+  color: #e8730c;
+  border-bottom: 2px dotted #f0a030;
+}
+.medp-page .content_inner > h3.copy:first-child { margin-top: 0; }
+.medp-page .medp-lead { margin-bottom: 50px; }
+.medp-page a.txt_link { color: #e8730c; text-decoration: underline; }
+
+/* 箇条書き */
+.medp-page ul.medp-list { margin: 0 0 1.6em; padding: 0; list-style: none; }
+.medp-page ul.medp-list > li {
+  position: relative;
+  padding: .35em 0 .35em 1.4em;
+  line-height: 1.8;
+}
+.medp-page ul.medp-list > li::before {
+  content: "";
+  position: absolute;
+  left: .25em;
+  top: 1.05em;
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: #f0a030;
+}
+
+/* 箇条書きを横4列に並べる（8項目なら2行）。スマホでは2列 */
+.medp-page ul.medp-list.medp-list-col4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .4em 1.2em;
+}
+.medp-page ul.medp-list.medp-list-col4 > li { width: auto; margin-bottom: 0; }
+
+/* 箇条書きを横2列に並べる（6項目なら3行）。スマホでは1列 */
+.medp-page ul.medp-list.medp-list-col2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .4em 1.2em;
+}
+.medp-page ul.medp-list.medp-list-col2 > li { width: auto; margin-bottom: 0; }
+
+/* 流れ（ステップ）：各項目を箱に入れ、下向きの矢印でつなぐ */
+.medp-page ol.medp-flow {
+  margin: 2em 0 2.4em;
+  padding: 0;
+  list-style: none;
+  counter-reset: pvflow;
+}
+.medp-page ol.medp-flow > li.medp-flow-item {
+  position: relative;
+  margin: 0 0 46px;
+  padding: 26px 30px 26px 130px;
+  min-height: 76px;
+  border: 2px solid #f0a030;
+  border-radius: 12px;
+  background: #fffaf2;
+  counter-increment: pvflow;
+  list-style: none;
+}
+.medp-page ol.medp-flow > li.medp-flow-item:last-child { margin-bottom: 0; }
+/* STEPの丸い番号 */
+.medp-page ol.medp-flow > li.medp-flow-item::before {
+  content: "STEP\A" counter(pvflow, decimal-leading-zero);
+  white-space: pre;
+  position: absolute;
+  left: 28px;
+  top: 26px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #f08a24;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.25;
+  letter-spacing: .06em;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 次の箱への矢印 */
+.medp-page ol.medp-flow > li.medp-flow-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -36px;
+  margin-left: -20px;
+  border-style: solid;
+  border-width: 20px 20px 0;
+  border-color: #f0a030 transparent transparent;
+}
+.medp-page ol.medp-flow h3.medp-flow-ttl {
+  margin: 0 0 .5em;
+  padding: 0;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #e8730c;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.medp-page ol.medp-flow p.txt { margin: 0; line-height: 1.9; }
+
+/* テキスト（左・7）と画像（右・3）の2カラム。スマホでも横並びのまま */
+.medp-page .medp-media {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 0 0 1.4em;
+}
+.medp-page .medp-media-body { flex: 6.5 1 0; min-width: 0; }
+.medp-page .medp-media-body > p.txt { margin: 0 0 1.4em; line-height: 2; }
+.medp-page .medp-media-body > p.txt:last-child { margin-bottom: 0; }
+.medp-page .medp-media-img { flex: 3.5 1 0; min-width: 0; margin: .5em 0 0; }
+.medp-page .medp-media-img img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* 症例写真：治療前 → 治療後 */
+.medp-page .medp-case {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  max-width: 820px;
+  margin: 0 auto 1.6em;
+}
+.medp-page .medp-case-img { flex: 1 1 0; min-width: 0; margin: 0; }
+.medp-page .medp-case-img figcaption {
+  margin: 0 0 8px;
+  padding: 4px 0;
+  border-radius: 20px;
+  background: #f08a24;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-align: center;
+}
+.medp-page .medp-case-img:first-child figcaption { background: #9a8f80; }
+.medp-page .medp-case-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.medp-page .medp-case-arrow {
+  flex: 0 0 auto;
+  margin-top: 36px;
+  border-style: solid;
+  border-width: 16px 0 16px 20px;
+  border-color: transparent transparent transparent #f0a030;
+}
+
+/* 症例の治療期間・費用の表 */
+.medp-page .tbl_default.medp-case-tbl { width: auto; max-width: 820px; margin: 0 auto 2.4em; text-align: center; }
+.medp-page .tbl_default.medp-case-tbl table { display: inline-table; width: auto; min-width: 0; margin: 0; text-align: left; }
+.medp-page .tbl_default.medp-case-tbl th { width: auto; white-space: nowrap; padding-left: 2em; padding-right: 2em; text-align: center; }
+.medp-page .tbl_default.medp-case-tbl td { width: auto; padding-left: 2em; padding-right: 2em; }
+
+/* 料金表 */
+.medp-page .tbl_default { margin: 0 0 1.6em; }
+
+/* 注記（【インビザラインについて】など） */
+.medp-page p.medp-note {
+  background: #f7f5ef;
+  border-left: 4px solid #c9b88a;
+  padding: 1em 1.2em;
+  font-size: 92%;
+}
+
+/* よくある質問 */
+.medp-page .medp-faq h3.copy { padding-left: 1.6em; position: relative; }
+.medp-page .medp-faq h3.copy::before { content: "Q."; position: absolute; left: 0; color: #f0a030; }
+
+@media (max-width: 767px) {
+  .medp-page section { margin-bottom: 50px; }
+  .medp-page .medp-case { gap: 8px; }
+  .medp-page .medp-case-img figcaption { font-size: 12px; }
+  .medp-page .medp-case-arrow { margin-top: 28px; border-width: 9px 0 9px 11px; }
+  .medp-page .medp-media { gap: 16px; }
+  .medp-page ol.medp-flow > li.medp-flow-item { padding: 18px 16px; margin-bottom: 38px; min-height: 0; }
+  .medp-page ol.medp-flow > li.medp-flow-item::before {
+    content: "STEP " counter(pvflow, decimal-leading-zero);
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    margin: 0 0 10px;
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .medp-page ol.medp-flow > li.medp-flow-item:not(:last-child)::after { bottom: -30px; margin-left: -16px; border-width: 16px 16px 0; }
+  .medp-page ol.medp-flow h3.medp-flow-ttl { font-size: 4.6vw; }
+  .medp-page ul.medp-list.medp-list-col4 { grid-template-columns: repeat(2, 1fr); }
+  .medp-page ul.medp-list.medp-list-col2 { grid-template-columns: 1fr; }
+}
+
+/* 診療案内：下層ページへのリンクボタン */
+.medical-more { margin: 50px 0 0; text-align: center; }
+.medical-more-btn {
+  display: inline-block;
+  position: relative;
+  min-width: 360px;
+  max-width: 100%;
+  padding: 18px 56px 18px 36px;
+  border-radius: 40px;
+  background: #f08a24;
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+  letter-spacing: .08em;
+  text-align: center;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  transition: opacity .2s;
+}
+.medical-more-btn::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  transform: rotate(45deg);
+}
+.medical-more-btn:hover { opacity: .75; }
+.medical-more-btn + .medical-more-btn { margin-left: 12px; }
+.medical-more-btn:not(:only-child) { min-width: 0; padding: 18px 50px 18px 30px; font-size: 16px; }
+.medical-more { line-height: 2.6; }
+@media (max-width: 767px) {
+  .medical-more { margin-top: 30px; }
+  .medical-more-btn { display: block; min-width: 0; font-size: 16px; padding: 15px 44px 15px 20px; }
+  .medical-more-btn::after { right: 18px; }
+}

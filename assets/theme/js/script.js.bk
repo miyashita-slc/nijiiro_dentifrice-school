@@ -1,0 +1,96 @@
+//telリンク無効
+$(function(){
+	var ua = navigator.userAgent.toLowerCase();
+	var isMobile = /iphone/.test(ua)||/android(.+)?mobile/.test(ua);
+	if (!isMobile) {
+		$('a[href^="tel:"]').on('click', function(e) {
+		e.preventDefault();
+	});
+	}
+})
+// footerMAPのスクロール対応
+$(function(){
+	$('#map').click(function () {
+		$('#map iframe').css("pointer-events", "auto");
+	});
+});
+//smooth scroll
+$(function() {
+	var offsetY = -10;
+	var time = 500;
+	$('a[href^=#]').click(function() {
+		var target = $(this.hash);
+		if (!target.length) return ;
+		var targetY = target.offset().top+offsetY;
+		$('html,body').animate({scrollTop: targetY}, time, 'swing');
+		return false;
+	});
+});
+//pagetop
+$(function() {
+	$(".pagetop").hide();
+	$(window).scroll(function () {
+		var s = $(this).scrollTop();
+		var m = 100;
+		if(s > m) {
+			$(".pagetop").fadeIn('slow');
+		} else if(s < m) {
+			$(".pagetop").fadeOut('slow');
+		}
+	});
+});
+//fixmenu(sp)
+$(function() {
+	$(".fix").hide();
+	$(window).scroll(function () {
+		var s = $(this).scrollTop();
+		var m = 100;
+		var h = window.innerHeight ? window.innerHeight: $(window).height();
+		var f = $("footer").offset().top;
+		var p = f - h;
+		if(s > m) {
+			if(s < p){
+				$(".fix").fadeIn('slow');
+			}else{
+				$(".fix").fadeOut('slow');
+			}
+		} else if(s < m) {
+			$(".fix").fadeOut('slow');
+		}
+	});
+});
+//spmenu
+$(document).ready(function() {
+	$('.drawer').drawer();
+});
+// imgLiquid
+$(function(){
+	$(".img_thmb").imgLiquid();
+});
+//メインイメージのBGスライド
+$(function(){
+	$('.main_img').vegas({
+		slides: [
+			//スライドする画像を配列で設定
+			{ src: './wp-content/themes/[theme]/images/index/main01.png' },
+			{ src: './wp-content/themes/[theme]/images/index/main02.png' },
+			{ src: './wp-content/themes/[theme]/images/index/main03.png' }
+		],
+		delay: 6000, //スライドまでの時間ををミリ秒単位で設定
+		timer: false, //タイマーバーの表示/非表示を切り替え
+		transition: 'fade', //スライド間のエフェクトを設定
+		transitionDuration: 1500 //エフェクト時間をミリ秒単位で設定
+	});
+});
+//メインイメージのBGスライド(sp)
+$(document).ready(function () {
+	$(".main_img").bgswitcher({
+		images: [
+			"./wp-content/themes/[theme]/images/index/main01.png",
+			"./wp-content/themes/[theme]/images/index/main02.png",
+			"./wp-content/themes/[theme]/images/index/main03.png",
+		],
+		effect: "fade",
+		loop: true
+	});
+});
